@@ -192,11 +192,11 @@ const IMAGING_PIPELINE = [
 const SECONDARY_PROJECTS = [
   {
     name: 'DynamicLLM Runtime',
-    note: 'Rust multi-LLM runtime for routing, caching, and telemetry.',
+    note: 'Rust runtime with dynamic model routing, memory-aware caching, and CPU/RAM/GPU/VRAM/latency monitoring.',
   },
   {
     name: 'OctoBot',
-    note: 'Local-first autonomous coding and ops platform with operator visibility.',
+    note: 'Local-first Rust/Axum + Python + React/Tauri platform with multi-agent planning, vector memory, and approval controls.',
   },
   {
     name: 'Desk AI Assistant',
@@ -232,13 +232,18 @@ const CAPABILITIES = [
   },
   {
     title: 'Systems & Supporting Work',
-    items: ['Python', 'Rust & LLM runtimes', 'IP-camera streaming', 'SQLite / data pipelines', 'Linux workflows'],
+    items: ['Python', 'Rust & Go', 'C/C++ & Kotlin', 'PostgreSQL & Room', 'Docker & Linux', 'React / Node.js'],
   },
 ]
 
 interface ArticleSection {
   heading: string
   body: string
+}
+
+interface ArticleReference {
+  label: string
+  url: string
 }
 
 interface Article {
@@ -249,6 +254,7 @@ interface Article {
   meta: string
   sections: ArticleSection[]
   takeaway: string
+  references: ArticleReference[]
 }
 
 const NOTES: Article[] = [
@@ -276,8 +282,17 @@ const NOTES: Article[] = [
         heading: 'Document the failure modes',
         body: 'Every pipeline should ship with a plain list of conditions where it is likely to struggle and what a human reviewer should do instead. That list is part of the deliverable, not an apology at the end.',
       },
+      {
+        heading: 'Version the fixture set with the code',
+        body: 'Keep the evaluation images, expected outputs, and preprocessing version alongside the pipeline implementation. When a result changes, you can tell whether the model, the capture path, or the scoring rule moved.',
+      },
     ],
     takeaway: 'A vision system is only as reliable as the contract between its capture, preprocessing, and evaluation steps.',
+    references: [
+      { label: 'OpenCV Documentation', url: 'https://docs.opencv.org/' },
+      { label: 'Ultralytics YOLO11 Docs', url: 'https://docs.ultralytics.com/models/yolo11/' },
+      { label: 'ONNX Runtime Docs', url: 'https://onnxruntime.ai/docs/' },
+    ],
   },
   {
     slug: 'imaging-postmortems',
@@ -303,8 +318,17 @@ const NOTES: Article[] = [
         heading: 'The fix often lives outside the model',
         body: 'Several of the most useful improvements came from capture timing and buffer discipline rather than architecture changes. Measure the whole frame path before reaching for a heavier network.',
       },
+      {
+        heading: 'Make offline state observable',
+        body: 'Persisting inspection records locally with Room and surfacing detection trends in an on-device dashboard turns a one-shot prediction into a reviewable workflow. It also makes storage, retry, and failure states visible during testing.',
+      },
     ],
     takeaway: 'Measure the whole frame path before reaching for a bigger model.',
+    references: [
+      { label: 'TensorFlow Lite / LiteRT', url: 'https://ai.google.dev/edge/litert' },
+      { label: 'Android Memory Management', url: 'https://developer.android.com/topic/performance/memory' },
+      { label: 'Android Room', url: 'https://developer.android.com/jetpack/androidx/releases/room' },
+    ],
   },
   {
     slug: 'icaem-research-notes',
@@ -330,8 +354,17 @@ const NOTES: Article[] = [
         heading: 'Keeping the boundary explicit',
         body: 'Research prototypes are valuable precisely when their scope is clear. Separating demonstrated results from planned work makes the findings easier for others to build on.',
       },
+      {
+        heading: 'Translate research into reproducible notes',
+        body: 'Record the data source, input contract, model architecture, and review rubric in one place. That makes a poster or talk useful to someone reproducing the work months later, not just an audience during the session.',
+      },
     ],
     takeaway: 'Research work is strongest when the boundary between evidence and speculation is explicit.',
+    references: [
+      { label: 'Google Earth Engine', url: 'https://developers.google.com/earth-engine' },
+      { label: 'ESA Earth Observation Gateway', url: 'https://earth.esa.int/eogateway/' },
+      { label: 'OpenCV Documentation', url: 'https://docs.opencv.org/' },
+    ],
   },
   {
     slug: 'preprocessing-ceiling',
@@ -357,8 +390,17 @@ const NOTES: Article[] = [
         heading: 'Keep stages inspectable',
         body: 'Saving intermediate frames lets you debug preprocessing independently of the network. It turns a vague accuracy complaint into a concrete visual check.',
       },
+      {
+        heading: 'Capture-time decisions are preprocessing too',
+        body: 'CameraX exposure, focus, and framing constraints shape the frame before OpenCV ever sees it. Treat capture settings as part of the same versioned pipeline so results stay repeatable on different devices.',
+      },
     ],
     takeaway: 'Treat preprocessing as a versioned part of the model, not as glue code.',
+    references: [
+      { label: 'OpenCV Documentation', url: 'https://docs.opencv.org/' },
+      { label: 'Android CameraX', url: 'https://developer.android.com/media/camera/camerax' },
+      { label: 'PyTorch Tutorials', url: 'https://pytorch.org/tutorials/' },
+    ],
   },
   {
     slug: 'quantizing-offline-detector',
@@ -384,8 +426,18 @@ const NOTES: Article[] = [
         heading: 'Design for the operator',
         body: 'Return a clear result with enough context to act, and make failure states obvious when the camera or model cannot run. Reliability includes knowing when the system should step aside.',
       },
+      {
+        heading: 'Verify on the target hardware',
+        body: 'Benchmark latency, memory, and thermal behavior on the actual phone rather than a workstation. A model that passes offline checks on a laptop can still stall a live CameraX preview once preview buffers and model arenas share memory.',
+      },
     ],
     takeaway: 'Offline vision succeeds when runtime discipline and operator clarity are designed together.',
+    references: [
+      { label: 'TensorFlow Lite / LiteRT', url: 'https://ai.google.dev/edge/litert' },
+      { label: 'TFLite Post-Training Quantization', url: 'https://www.tensorflow.org/lite/performance/post_training_quantization' },
+      { label: 'Quantization & Integer-Only Inference (arXiv)', url: 'https://arxiv.org/abs/1712.05877' },
+      { label: 'Android CameraX', url: 'https://developer.android.com/media/camera/camerax' },
+    ],
   },
   {
     slug: 'feature-maps-debugging',
@@ -413,6 +465,66 @@ const NOTES: Article[] = [
       },
     ],
     takeaway: 'A feature map is a cheap way to ask what the network actually saw.',
+    references: [
+      { label: 'Distill — Feature Visualization', url: 'https://distill.pub/2017/feature-visualization/' },
+      { label: 'PyTorch Tutorials', url: 'https://pytorch.org/tutorials/' },
+      { label: 'OpenCV Documentation', url: 'https://docs.opencv.org/' },
+    ],
+  },
+  {
+    slug: 'capsule-ai-reporting',
+    tag: 'Systems',
+    title: 'From Detections to a Reviewable Report',
+    description:
+      'How YOLO11n, ONNX Runtime, and a multi-agent reporting layer turn capsule-endoscopy frames into structured findings.',
+    meta: '4 min read',
+    sections: [
+      {
+        heading: 'Keep detection and language separate',
+        body: 'The detector produces bounded visual evidence; the reporting layer only interprets that evidence. Keeping the boundary explicit makes it possible to check whether a bad report came from a missed abnormality or from an overconfident summary.',
+      },
+      {
+        heading: 'Use agents for consistency, not authority',
+        body: 'Multiple agents can cross-check findings, recommendations, and severity language, but none of them should invent visual evidence that was not detected. The structured detection output is the source of truth.',
+      },
+      {
+        heading: 'Automate the PDF, not the verdict',
+        body: 'Automated PDF generation and severity assessment make the output easy to review, while the prototype stays clearly documented as not clinically validated. A clean document format is a usability feature, not a substitute for clinical evaluation.',
+      },
+    ],
+    takeaway: 'A reporting layer is useful only when every sentence can be traced back to a visual finding.',
+    references: [
+      { label: 'Ultralytics YOLO11 Docs', url: 'https://docs.ultralytics.com/models/yolo11/' },
+      { label: 'ONNX Runtime Docs', url: 'https://onnxruntime.ai/docs/' },
+      { label: 'OpenCV Documentation', url: 'https://docs.opencv.org/' },
+    ],
+  },
+  {
+    slug: 'anpr-classic-cv',
+    tag: 'Digital Imaging',
+    title: 'Why Classical CV Still Wins on ANPR',
+    description:
+      'Plate localization, normalization, and character recognition as a practical OpenCV pipeline.',
+    meta: '3 min read',
+    sections: [
+      {
+        heading: 'Localize before you recognize',
+        body: 'Plate recognition fails most often on localization, not character classification. Getting a clean, perspective-normalized crop with OpenCV gives the recognizer a consistent input even when scene lighting and angle vary.',
+      },
+      {
+        heading: 'Inspect every intermediate stage',
+        body: 'Classical pipelines are easy to debug because thresholded regions, contours, and corrected crops can be saved and viewed directly. That transparency is valuable when tuning for real-world clutter and competing text.',
+      },
+      {
+        heading: 'Know when a detector is the better tool',
+        body: 'Classical CV is fast and inspectable on constrained inputs, but heavy occlusion or extreme angles may call for a learned detector. Start simple, measure the failure cases, and add complexity only where the evidence demands it.',
+      },
+    ],
+    takeaway: 'A well-conditioned crop is worth more than a larger recognizer.',
+    references: [
+      { label: 'OpenCV Documentation', url: 'https://docs.opencv.org/' },
+      { label: 'PyTorch Tutorials', url: 'https://pytorch.org/tutorials/' },
+    ],
   },
 ]
 
@@ -425,6 +537,9 @@ const EXPERIENCE = [
       'TN-IMPACT 2026 — 4th Prize for ScanFix, an offline industrial defect detection system on Android.',
       "AI Hack ’25 — Top 10 Finalist for autonomous satellite anomaly detection.",
       'IGNITE Oct 2026 — PatchProof selected.',
+      'Meta Global AI Hackathon — Top 5 Recognition (announced prize: $350).',
+      'Codex Hackathon — Top 10 Recognition (announced prize: $100).',
+      "BuildX'26 Recognition — Resourcio Community, July 2026.",
     ],
   },
   {
@@ -438,13 +553,14 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: 'Internships',
-    title: 'Industry & Lab Experience',
+    period: 'Experience',
+    title: 'Internships & Teaching',
     org: 'Persevex · BluStock Fintech · Cognifyz Technologies · MAKE Labs',
     points: [
-      'Contributed across AI/ML, software engineering, and product-focused problem solving in internship and lab settings.',
-      'Worked with real constraints—shipping usable features, debugging edge cases, and documenting decisions.',
-      'Built a habit of pairing implementation with verification and clear handoffs.',
+      'AI Intern, Persevex (May–Sep 2026) — AI/ML model development, experimentation, and implementation of practical AI solutions.',
+      'AI/ML Intern, BluStock Fintech (Apr–May 2026) — ML solutions for financial analytics, prediction, and real-time data processing.',
+      'Frontend Developer Intern, Cognifyz Technologies (Dec 2025–Jan 2026) — responsive interfaces and optimized frontend components.',
+      'Python AI Tutor Intern, MAKE Labs (Apr–May 2025) — taught Python and AI through hands-on exercises and technical problem-solving.',
     ],
   },
   {
@@ -460,9 +576,9 @@ const EXPERIENCE = [
   {
     period: 'Education',
     title: 'B.Tech, AI & Data Science',
-    org: 'PMC Tech · 2023–2027',
+    org: 'Er. Perumal Manimekalai College of Engineering, Hosur · Anna University · 2023–2027',
     points: [
-      'CGPA: 9.16 (2023–2027).',
+      'CGPA: 9.16.',
       'Coursework connected with hands-on digital imaging, vision model evaluation, and applied ML.',
     ],
   },
@@ -807,11 +923,33 @@ function ArticlePage({ article, onBack }: { article: Article; onBack: () => void
             <p className="article-takeaway-text">{article.takeaway}</p>
           </div>
 
+          <div className="article-references">
+            <h2 className="article-references-title">References</h2>
+            <div className="article-references-list">
+              {article.references.map((ref) => (
+                <a
+                  key={ref.url}
+                  href={ref.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="article-reference"
+                >
+                  <span>{ref.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
           <div className="article-footer">
             <button type="button" onClick={onBack} className="btn-pill btn-pill-primary">
               <span aria-hidden="true">←</span>
               <span>Back to all notes</span>
             </button>
+            <a href={RESUME_URL} download="Tharun_Resume.pdf" className="btn-pill btn-pill-outline">
+              <span>Download Resume</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
 
@@ -1077,8 +1215,11 @@ export default function App() {
                     <path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
-                <a href="/resume.pdf" className="btn-pill btn-pill-outline">
-                  <span>Resume (PDF)</span>
+                <a href={RESUME_URL} download="Tharun_Resume.pdf" className="btn-pill btn-pill-outline">
+                  <span>Download Resume</span>
+                  <svg className="btn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 4v11m-5-5 5 5 5-5M5 19h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </a>
                 <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-ghost">
                   <span>GitHub</span>
@@ -1551,11 +1692,15 @@ export default function App() {
                 </a>
                 <a className="contact-direct-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                   <span className="contact-direct-label">LinkedIn</span>
-                  <span className="contact-direct-value">linkedin.com/in/tharunbala-b ↗</span>
+                  <span className="contact-direct-value">linkedin.com/in/b-tharun-bala-hackb07 ↗</span>
                 </a>
                 <a className="contact-direct-link" href={PYPI} target="_blank" rel="noopener noreferrer">
                   <span className="contact-direct-label">PyPI</span>
                   <span className="contact-direct-value">pypi.org/project/lunofetch ↗</span>
+                </a>
+                <a className="contact-direct-link" href={RESUME_URL} download="Tharun_Resume.pdf">
+                  <span className="contact-direct-label">Resume</span>
+                  <span className="contact-direct-value">Tharun_Resume.pdf ↓</span>
                 </a>
               </div>
 
@@ -1585,6 +1730,10 @@ export default function App() {
                   <button type="button" onClick={handleCopyEmail} className="btn-pill btn-pill-outline">
                     <span>{copied ? 'Copied!' : 'Copy email'}</span>
                   </button>
+                  <a href={RESUME_URL} download="Tharun_Resume.pdf" className="btn-pill btn-pill-outline">
+                    <span>Download Resume</span>
+                    <span aria-hidden="true">↓</span>
+                  </a>
                 </div>
               </div>
             </div>

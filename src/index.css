@@ -1419,11 +1419,61 @@ ul, ol {
   color: #fff;
 }
 
+.article-references {
+  margin-top: 24px;
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 26px 28px;
+}
+
+.article-references-title {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.article-references-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.article-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.32s var(--spring), background-color 0.2s ease, color 0.2s ease;
+}
+.article-reference:hover {
+  transform: translateY(-3px);
+  background: var(--ink);
+  color: #fff;
+}
+.article-reference span[aria-hidden='true'] {
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.3s var(--spring);
+}
+.article-reference:hover span[aria-hidden='true'] {
+  transform: translate(2px, -2px);
+}
+
 .article-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  justify-content: flex-start;
+  gap: 14px;
   flex-wrap: wrap;
   margin-top: 36px;
 }
