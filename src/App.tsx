@@ -1,27 +1,24 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { CardSwap, Card } from './components/CardSwap'
 
-const VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4'
-
-const SENSITIVITY = 0.8
-
 const NAME = 'B. Tharun Bala'
 const HANDLE = 'Hackb07'
-const ROLE = 'AI & Data Science Engineer'
+const ROLE = 'Digital Imaging & Vision Engineer'
 const TAGLINE =
-  'Building local-first agents, edge vision systems, and reliable software.'
+  'From pixels to decisions: image acquisition, processing, detection, and on-device visual intelligence.'
 const LOCATION = 'Hosur, India'
 const EMAIL = 'balat4880@gmail.com'
 const GITHUB = 'https://github.com/Hackb07'
-const LINKEDIN = 'https://www.linkedin.com/in/tharunbala-b/'
+const LINKEDIN = 'https://www.linkedin.com/in/b-tharun-bala-hackb07'
 const PYPI = 'https://pypi.org/project/lunofetch/'
+const RESUME_URL = `${import.meta.env.BASE_URL}Tharun_Resume.pdf`
 
 const TYPEWRITER_TEXT =
-  "I build systems that run close to the metal, close to the data, and close to the user."
+  'I work across the full digital imaging chain — capture, preprocessing, enhancement, detection, and verifiable output.'
 
 const NAV_LINKS = [
-  { label: 'Projects', href: '#projects' },
+  { label: 'Imaging Work', href: '#imaging' },
+  { label: 'Pipeline', href: '#pipeline' },
   { label: 'About', href: '#about' },
   { label: 'Notes', href: '#notes' },
   { label: 'Experience', href: '#experience' },
@@ -29,68 +26,178 @@ const NAV_LINKS = [
 ]
 
 const PROOF = [
-  { value: '9.16', label: 'CGPA, B.Tech AI & DS (2023â€“2027)' },
-  { value: '4th', label: 'TN-IMPACT 2026 â€” ScanFix' },
-  { value: 'Top 10', label: "AI Hack '25 Finalist" },
-  { value: 'IGNITE', label: 'Oct 2026 selection â€” PatchProof' },
+  { value: '9.16', label: 'CGPA, B.Tech AI & DS (2023–2027)' },
+  { value: '4th', label: 'TN-IMPACT 2026 — ScanFix (offline vision)' },
+  { value: 'Top 5', label: 'Meta Global AI Hackathon' },
+  { value: '5', label: 'Detailed digital imaging case studies' },
 ]
 
-const FEATURED_PROJECTS = [
-  {
-    slug: 'dynamicllm',
-    name: 'DynamicLLM Runtime',
-    category: 'AI & Runtimes',
-    summary:
-      'A Rust multi-LLM runtime for routing, caching, and telemetryâ€”built to make local model orchestration predictable and observable.',
-    stack: ['Rust', 'LLM Routing', 'Caching', 'Telemetry'],
-    highlights: [
-      'Multi-model routing with runtime controls',
-      'Cache-aware execution to cut redundant work',
-      'Telemetry hooks for inspecting behavior and latency',
-    ],
-  },
-  {
-    slug: 'octobot',
-    name: 'OctoBot',
-    category: 'Agents & Platform',
-    summary:
-      'A local-first autonomous coding and ops platform that keeps workflows private, inspectable, and under your control.',
-    stack: ['Local-first', 'Agents', 'Automation', 'Tooling'],
-    highlights: [
-      'Autonomous task execution with operator visibility',
-      'Local-first design for privacy and reliability',
-      'Built for real coding and operations workflows',
-    ],
-  },
+const IMAGING_FILTERS = ['All', 'Inspection', 'Detection', 'Remote Sensing', 'Interpretability'] as const
+type ImagingFilter = (typeof IMAGING_FILTERS)[number]
+
+const IMAGING_CASE_STUDIES = [
   {
     slug: 'scanfix',
+    category: 'Machine Vision · Inspection',
+    filter: 'Inspection',
     name: 'ScanFix',
-    category: 'Edge & Mobile',
-    summary:
-      'Offline industrial defect detection on Android using Kotlin and TensorFlow Lite/LiteRT, designed for environments where cloud inference is not an option.',
-    stack: ['Kotlin', 'TensorFlow Lite', 'LiteRT', 'Offline ML'],
-    highlights: [
-      'On-device inference with no cloud dependency',
-      'Built for practical industrial inspection constraints',
-      'TN-IMPACT 2026 4th Prize',
+    context: 'TN-IMPACT 2026 · 4th Prize · Android / CameraX / LiteRT',
+    problem:
+      'Surface defect inspection on the shop floor, where cloud inference is not an option and image data should not have to leave the device.',
+    approach:
+      'A fully offline Android inspection app combining CameraX capture, OpenCV preprocessing, and quantized TensorFlow Lite / LiteRT inference, with a Room database and on-device analytics dashboard for inspection history.',
+    stages: [
+      { label: 'Capture', text: 'CameraX frame intake built around industrial framing, handling, and illumination constraints.' },
+      { label: 'Prepare', text: 'OpenCV preprocessing and normalization aligned to the quantized model input contract.' },
+      { label: 'Infer', text: 'Local TensorFlow Lite / LiteRT execution with zero network dependency and no cloud round-trip.' },
+      { label: 'Persist', text: 'Room database stores inspections and an on-device analytics dashboard surfaces detection trends over time.' },
     ],
+    constraints: [
+      'No network or cloud dependency',
+      'Mobile compute, memory, and battery budget',
+      'Operator-in-the-loop inspection workflow',
+    ],
+    outcome: 'Awarded 4th Prize at TN-IMPACT 2026 for offline industrial defect detection.',
+    stack: ['Kotlin', 'CameraX', 'OpenCV', 'TensorFlow Lite', 'LiteRT', 'Room'],
   },
   {
     slug: 'capsule-ai',
+    category: 'Detection · Visual Analysis',
+    filter: 'Detection',
     name: 'Capsule AI',
-    category: 'Vision & Agents',
-    summary:
-      'A YOLO11n + ONNX Runtime pipeline with multi-agent reporting for visual analysis workflows. Prototype for research and experimentationâ€”no clinical validation.',
-    stack: ['YOLO11n', 'ONNX Runtime', 'Multi-agent', 'Python'],
-    highlights: [
-      'Edge-friendly detection with ONNX Runtime',
-      'Multi-agent reporting layer for structured outputs',
-      'Explicitly a research prototype, not clinically validated',
+    context: 'Research prototype · Capsule endoscopy · YOLO11n + ONNX Runtime',
+    problem:
+      'Turning capsule-endoscopy frames into structured, reviewable decision support without heavyweight cloud GPUs or overstating what the system can guarantee.',
+    approach:
+      'An edge-friendly YOLO11n detector served through ONNX Runtime for abnormality detection and image classification, paired with multiple AI agents for reporting, recommendations, consistency checking, severity assessment, and automated PDF report generation.',
+    stages: [
+      { label: 'Input', text: 'Endoscopy frames prepared for a compact detector rather than a cloud-scale model.' },
+      { label: 'Detect', text: 'YOLO11n inference through ONNX Runtime for abnormality detection and image classification.' },
+      { label: 'Report', text: 'Multiple AI agents assemble findings, check consistency, assess severity, and generate a PDF report.' },
+      { label: 'Scope', text: 'Explicitly positioned as a research prototype that has not undergone clinical validation.' },
     ],
+    constraints: [
+      'Edge-friendly model footprint',
+      'Runtime portability via ONNX',
+      'Honest disclosure of non-clinical scope',
+    ],
+    outcome: 'Detection-to-report decision-support prototype built with automated PDF reporting, documented clearly as not clinically validated.',
+    stack: ['YOLO11n', 'ONNX Runtime', 'AI Agents', 'PDF Generation', 'Python'],
+  },
+  {
+    slug: 'anpr-v1',
+    category: 'Image Understanding · OCR',
+    filter: 'Detection',
+    name: 'ANPR-V1',
+    context: 'Computer Vision · Python / OpenCV / Machine Learning',
+    problem:
+      'Reading vehicle registration plates from everyday scene imagery where scale, angle, lighting, and background clutter vary from frame to frame.',
+    approach:
+      'A classical computer-vision pipeline using OpenCV for plate localization and preparation, followed by machine-learning-based character recognition.',
+    stages: [
+      { label: 'Localize', text: 'Plate region detection in scene imagery using OpenCV-based computer vision techniques.' },
+      { label: 'Normalize', text: 'Region extraction and conditioning to give the recognizer a consistent, legible input.' },
+      { label: 'Recognize', text: 'Machine-learning classification of plate characters into a readable registration string.' },
+    ],
+    constraints: [
+      'Variable real-world capture conditions',
+      'Background clutter and competing text',
+      'Inspectable intermediate CV stages for debugging',
+    ],
+    outcome: 'End-to-end automatic number plate recognition system built as an applied computer vision project.',
+    stack: ['Python', 'OpenCV', 'Computer Vision', 'Machine Learning'],
+  },
+  {
+    slug: 'satellite-anomaly',
+    category: 'Remote Sensing · Geospatial Imaging',
+    filter: 'Remote Sensing',
+    name: 'Satellite Imagery Anomaly Detection',
+    context: 'ICAEM 2026 satellite imagery work · AI Hack ’25 Top 10 Finalist',
+    problem:
+      'Screening large volumes of satellite imagery and telemetry for anomalous patterns that manual review cannot keep up with.',
+    approach:
+      'A hybrid CNN–LSTM architecture combining convolutional spatial feature extraction from imagery with sequence modeling for anomaly detection.',
+    stages: [
+      { label: 'Acquire', text: 'Satellite imagery and telemetry feeds as the input source for automated screening.' },
+      { label: 'Spatial', text: 'Convolutional feature extraction to surface visual structure and localized patterns.' },
+      { label: 'Sequential', text: 'LSTM modeling to capture context across observations over time.' },
+      { label: 'Review', text: 'Anomaly flagging designed to support human verification rather than unattended decisions.' },
+    ],
+    constraints: [
+      'Large, imbalanced geospatial datasets',
+      'Context across sequential captures',
+      'Human-in-the-loop verification of flagged regions',
+    ],
+    outcome:
+      "Top 10 Finalist at AI Hack ’25 for the Autonomous Satellite Anomaly Detection System; ICAEM 2026 satellite imagery work.",
+    stack: ['CNN', 'LSTM', 'Satellite Imagery', 'Deep Learning', 'Python'],
+  },
+  {
+    slug: 'cnn-visualizer',
+    category: 'Interpretability · Open Source',
+    filter: 'Interpretability',
+    name: 'CNN Visualizer Contributions',
+    context: 'Open source · Vision model interpretability tooling',
+    problem:
+      'Making convolutional vision models inspectable so a prediction can be traced to the image features that actually drove it.',
+    approach:
+      'Active contributions to cnn-visualizer, improving tools for visualizing intermediate activations and feature maps for the community.',
+    stages: [
+      { label: 'Inspect', text: 'Surface intermediate activations from convolutional layers of vision models.' },
+      { label: 'Visualize', text: 'Render feature maps so the visual evidence behind a prediction can be examined.' },
+      { label: 'Debug', text: 'Use interpretability output to identify shortcut learning, weak inputs, and failure modes.' },
+    ],
+    constraints: [
+      'Faithfulness to real model activations',
+      'Usable for debugging practical vision models',
+    ],
+    outcome: 'Open-source contributor strengthening interpretability tooling for computer vision practitioners.',
+    stack: ['Python', 'CNNs', 'Feature Maps', 'Interpretability'],
+  },
+]
+
+const IMAGING_PIPELINE = [
+  {
+    step: '01',
+    title: 'Acquisition',
+    desc: 'Start with the sensor and the scene: framing, illumination, resolution, noise, and stream stability before any model is chosen.',
+    tags: ['Camera framing', 'Illumination', 'IP-camera streams'],
+  },
+  {
+    step: '02',
+    title: 'Preprocessing',
+    desc: 'Condition raw frames into a consistent input contract—resize, normalization, contrast and color handling, and geometric cleanup.',
+    tags: ['OpenCV', 'Normalization', 'Restoration'],
+  },
+  {
+    step: '03',
+    title: 'Modeling & Detection',
+    desc: 'Choose the simplest representation that meets the constraint, from classical CV to compact detectors and hybrid CNN–sequence models.',
+    tags: ['YOLO11n', 'CNN / LSTM', 'Classical CV'],
+  },
+  {
+    step: '04',
+    title: 'Optimization',
+    desc: 'Quantize and export for the target runtime so inference fits real compute, memory, latency, and offline budgets.',
+    tags: ['ONNX Runtime', 'TensorFlow Lite / LiteRT', 'Quantization'],
+  },
+  {
+    step: '05',
+    title: 'Verification & Output',
+    desc: 'Test against edge cases, inspect activations and failure modes, then deliver outputs that a human can read, trust, and act on.',
+    tags: ['Rubric-based checks', 'Feature maps', 'Structured reports'],
   },
 ]
 
 const SECONDARY_PROJECTS = [
+  {
+    name: 'DynamicLLM Runtime',
+    note: 'Rust multi-LLM runtime for routing, caching, and telemetry.',
+  },
+  {
+    name: 'OctoBot',
+    note: 'Local-first autonomous coding and ops platform with operator visibility.',
+  },
   {
     name: 'Desk AI Assistant',
     note: 'Raspberry Pi + RFID + OLED personal desk assistant.',
@@ -105,79 +212,245 @@ const SECONDARY_PROJECTS = [
   },
   {
     name: 'Lunofetch',
-    note: 'Published on PyPI â€” a lightweight system fetch utility.',
+    note: 'Published on PyPI — a lightweight system fetch utility.',
     link: PYPI,
   },
 ]
 
 const CAPABILITIES = [
   {
-    title: 'AI & Runtimes',
-    items: ['LLM orchestration', 'RAG & agents', 'Model evaluation', 'ONNX / local inference', 'Prompt & tool workflows'],
+    title: 'Digital Imaging & Vision',
+    items: ['Image preprocessing', 'OpenCV / classical CV', 'Object detection (YOLO11n)', 'Defect inspection', 'ANPR & OCR', 'Satellite imagery'],
   },
   {
-    title: 'Systems & Backend',
-    items: ['Rust', 'Python', 'APIs & services', 'SQLite / data pipelines', 'Telemetry & debugging'],
+    title: 'Edge & On-Device Vision',
+    items: ['TensorFlow Lite / LiteRT', 'ONNX Runtime', 'Quantization trade-offs', 'Android (Kotlin)', 'Offline-first pipelines', 'Latency-aware UX'],
   },
   {
-    title: 'Edge & Mobile',
-    items: ['TensorFlow Lite / LiteRT', 'Android (Kotlin)', 'On-device vision', 'Offline-first design', 'Latency-aware UX'],
+    title: 'Evaluation & Interpretability',
+    items: ['Rubric-driven test cases', 'Failure-mode documentation', 'CNN feature maps', 'Model evaluation', 'Human-in-the-loop review'],
   },
   {
-    title: 'Embedded & Hardware',
-    items: ['Raspberry Pi', 'RFID / OLED', 'IoT prototyping', 'Ergogen keyboards', 'Linux workflows'],
+    title: 'Systems & Supporting Work',
+    items: ['Python', 'Rust & LLM runtimes', 'IP-camera streaming', 'SQLite / data pipelines', 'Linux workflows'],
   },
 ]
 
-const NOTES = [
+interface ArticleSection {
+  heading: string
+  body: string
+}
+
+interface Article {
+  slug: string
+  tag: string
+  title: string
+  description: string
+  meta: string
+  sections: ArticleSection[]
+  takeaway: string
+}
+
+const NOTES: Article[] = [
   {
+    slug: 'vision-evaluation',
     tag: 'Evaluation',
-    title: 'Rubric & Verification Notes',
+    title: 'Vision Evaluation & Verification Notes',
     description:
-      'How I structure test cases, catch state bugs, and write audit feedback for agentic workflows.',
-    meta: '3â€“6 min read',
+      'How I build test cases for image pipelines, catch preprocessing and state bugs, and document failure modes before shipping.',
+    meta: '4 min read',
+    sections: [
+      {
+        heading: 'Start with the input contract',
+        body: 'Most bugs that look like model failures are input-contract mismatches. Write down the expected resolution, channel order, color space, and normalization before tuning anything, then verify that capture and training apply the exact same steps.',
+      },
+      {
+        heading: 'Test the boring failures first',
+        body: 'Low light, motion blur, partial occlusion, awkward framing, empty frames, and repeated frames belong in a small fixed fixture set. Running that set after every change catches regressions that an average score hides.',
+      },
+      {
+        heading: 'Separate detection errors from reporting errors',
+        body: 'In detection-to-report pipelines like Capsule AI, keep intermediate bounding boxes and structured outputs visible. Knowing whether a bad result came from localization, classification, or the summary layer changes what you fix next.',
+      },
+      {
+        heading: 'Document the failure modes',
+        body: 'Every pipeline should ship with a plain list of conditions where it is likely to struggle and what a human reviewer should do instead. That list is part of the deliverable, not an apology at the end.',
+      },
+    ],
+    takeaway: 'A vision system is only as reliable as the contract between its capture, preprocessing, and evaluation steps.',
   },
   {
+    slug: 'imaging-postmortems',
     tag: 'Systems',
-    title: 'Systems Postmortems',
+    title: 'Imaging Systems Postmortems',
     description:
-      'Memory eviction, quantization trade-offs, and IP-camera streaming bottlenecks from real builds.',
-    meta: '3â€“6 min read',
+      'Quantization trade-offs, on-device memory eviction, and IP-camera streaming bottlenecks from real vision builds.',
+    meta: '5 min read',
+    sections: [
+      {
+        heading: 'Quantization is a latency decision',
+        body: 'Moving a model to a quantized TensorFlow Lite / LiteRT build cuts memory and compute on Android, which matters when inference shares a device with a live camera preview. The trade-off is finer detail: subtle defect edges need before-and-after checks on difficult samples, not only an average score.',
+      },
+      {
+        heading: 'Memory pressure on mobile',
+        body: 'Preview buffers, bitmap copies, and model arenas all compete for the same budget. Releasing intermediate frames deliberately and reusing buffers keeps the inference loop steady instead of letting the OS evict memory mid-capture.',
+      },
+      {
+        heading: 'IP-camera streams are not datasets',
+        body: 'Frame pacing, keyframe intervals, and reconnects affect a live stream far more than headline resolution. A decode-and-drop path that never blocks on a stale frame is usually more valuable than a larger model.',
+      },
+      {
+        heading: 'The fix often lives outside the model',
+        body: 'Several of the most useful improvements came from capture timing and buffer discipline rather than architecture changes. Measure the whole frame path before reaching for a heavier network.',
+      },
+    ],
+    takeaway: 'Measure the whole frame path before reaching for a bigger model.',
   },
   {
+    slug: 'icaem-research-notes',
     tag: 'Research & Talks',
     title: 'Research & Talk Notes',
     description:
       'Summaries and takeaways from ICAEM 2026 satellite imagery work, IEEE poster sessions, and workshop handouts.',
-    meta: '3â€“6 min read',
+    meta: '4 min read',
+    sections: [
+      {
+        heading: 'Satellite imagery as a sequence problem',
+        body: 'A single frame rarely tells the whole story. Combining convolutional spatial features with recurrent context across observations helps separate transient artifacts from anomalies that persist or evolve.',
+      },
+      {
+        heading: 'The review loop matters',
+        body: 'Anomaly flagging works best as a triage aid for a human reviewer. Showing context and uncertainty plainly is more useful than presenting an unqualified verdict, especially on imbalanced geospatial data.',
+      },
+      {
+        heading: 'What talks and posters taught me',
+        body: 'Explaining the input contract, data limits, and evaluation method earns more trust than a headline number. The same applies to workshop handouts and peer discussions.',
+      },
+      {
+        heading: 'Keeping the boundary explicit',
+        body: 'Research prototypes are valuable precisely when their scope is clear. Separating demonstrated results from planned work makes the findings easier for others to build on.',
+      },
+    ],
+    takeaway: 'Research work is strongest when the boundary between evidence and speculation is explicit.',
+  },
+  {
+    slug: 'preprocessing-ceiling',
+    tag: 'Digital Imaging',
+    title: 'What Preprocessing Decides Before a Model Ever Runs',
+    description:
+      'Why resize, normalization, contrast, and framing choices quietly set the ceiling for any vision system.',
+    meta: '4 min read',
+    sections: [
+      {
+        heading: 'The contract starts at capture',
+        body: 'Sensor noise, illumination, and lens geometry decide what information survives into the frame. No downstream network can recover detail that was never captured, so framing and lighting deserve attention before model selection.',
+      },
+      {
+        heading: 'Normalization is a promise',
+        body: 'Training and inference must agree on channel order, scaling, and color-space conversion. A mismatch here is silent: the pipeline still runs, but predictions drift in ways that look mysterious until you inspect the tensor.',
+      },
+      {
+        heading: 'Contrast and geometry are domain choices',
+        body: 'Conditioning frames helps on uneven surfaces, but aggressive enhancement can erase the exact texture a defect detector needs. Every preprocessing step should be justified against the visual signal of interest.',
+      },
+      {
+        heading: 'Keep stages inspectable',
+        body: 'Saving intermediate frames lets you debug preprocessing independently of the network. It turns a vague accuracy complaint into a concrete visual check.',
+      },
+    ],
+    takeaway: 'Treat preprocessing as a versioned part of the model, not as glue code.',
+  },
+  {
+    slug: 'quantizing-offline-detector',
+    tag: 'Edge Vision',
+    title: 'Quantizing a Defect Detector for Offline Android',
+    description:
+      'Notes on taking a trained vision model to TensorFlow Lite / LiteRT with a predictable on-device budget.',
+    meta: '5 min read',
+    sections: [
+      {
+        heading: 'Define the budget before exporting',
+        body: 'Start with acceptable latency, memory, and thermal behavior on the target phone. Those limits decide the input size and quantization path more than any benchmark on a workstation.',
+      },
+      {
+        heading: 'Quantization with verification',
+        body: 'Post-training quantization shrinks the model and speeds up inference, but fine defect boundaries can soften. Compare difficult samples before and after conversion instead of trusting a single aggregate metric.',
+      },
+      {
+        heading: 'Build around the runtime',
+        body: 'Kotlin camera intake, a fixed input contract, and buffer reuse keep the loop steady with no network dependency. Offline operation is a system property, not just a model property.',
+      },
+      {
+        heading: 'Design for the operator',
+        body: 'Return a clear result with enough context to act, and make failure states obvious when the camera or model cannot run. Reliability includes knowing when the system should step aside.',
+      },
+    ],
+    takeaway: 'Offline vision succeeds when runtime discipline and operator clarity are designed together.',
+  },
+  {
+    slug: 'feature-maps-debugging',
+    tag: 'Interpretability',
+    title: 'Reading CNNs: Feature Maps as a Debugging Tool',
+    description:
+      'How visualizing intermediate activations helps catch shortcut learning and weak inputs in vision models.',
+    meta: '4 min read',
+    sections: [
+      {
+        heading: 'Look before and after the classifier',
+        body: 'Early activations reveal whether edges, texture, and illumination are being captured at all. If the input is poorly conditioned, later layers cannot compensate reliably.',
+      },
+      {
+        heading: 'Spotting shortcuts',
+        body: 'When feature maps track background or framing instead of the object of interest, the model has learned a shortcut. That visual check often explains a failure faster than another round of hyperparameter tuning.',
+      },
+      {
+        heading: 'From visualization to a fix',
+        body: 'Pair activation inspection with a capture or preprocessing change, then re-check the same samples. Interpretability is most useful when it leads directly to a concrete experiment.',
+      },
+      {
+        heading: 'Open-source tooling',
+        body: 'Contributing to cnn-visualizer reinforced how much faster debugging gets when feature maps are a first-class view rather than an afterthought.',
+      },
+    ],
+    takeaway: 'A feature map is a cheap way to ask what the network actually saw.',
   },
 ]
 
 const EXPERIENCE = [
   {
-    period: 'Internships',
-    title: 'Industry & Lab Experience',
-    org: 'Persevex Â· BluStock Fintech Â· Cognifyz Technologies Â· MAKE Labs',
+    period: 'Competitions & Honors',
+    title: 'Digital Imaging & Vision Recognition',
+    org: 'TN-IMPACT 2026 · AI Hack ’25 · IGNITE',
     points: [
-      'Contributed across AI/ML, software engineering, and product-focused problem solving in internship and lab settings.',
-      'Worked with real constraintsâ€”shipping usable features, debugging edge cases, and documenting decisions.',
-      'Built a habit of pairing implementation with verification and clear handoffs.',
+      'TN-IMPACT 2026 — 4th Prize for ScanFix, an offline industrial defect detection system on Android.',
+      "AI Hack ’25 — Top 10 Finalist for autonomous satellite anomaly detection.",
+      'IGNITE Oct 2026 — PatchProof selected.',
     ],
   },
   {
-    period: 'Competitions & Honors',
-    title: 'Hackathons & Recognition',
-    org: 'TN-IMPACT Â· AI Hack â€™25 Â· IGNITE',
+    period: 'Research & Open Source',
+    title: 'Imaging Research & Tooling',
+    org: 'ICAEM 2026 · cnn-visualizer',
     points: [
-      'TN-IMPACT 2026 â€” 4th Prize for ScanFix (offline industrial defect detection).',
-      "AI Hack '25 â€” Top 10 Finalist.",
-      'IGNITE Oct 2026 â€” PatchProof selected.',
+      'Satellite imagery anomaly work presented through ICAEM 2026 research activity.',
+      'Active contributor to cnn-visualizer, improving CNN activation and feature-map interpretability tooling.',
+      'Documented quantization trade-offs and IP-camera streaming bottlenecks from hands-on builds.',
+    ],
+  },
+  {
+    period: 'Internships',
+    title: 'Industry & Lab Experience',
+    org: 'Persevex · BluStock Fintech · Cognifyz Technologies · MAKE Labs',
+    points: [
+      'Contributed across AI/ML, software engineering, and product-focused problem solving in internship and lab settings.',
+      'Worked with real constraints—shipping usable features, debugging edge cases, and documenting decisions.',
+      'Built a habit of pairing implementation with verification and clear handoffs.',
     ],
   },
   {
     period: 'Leadership & Community',
     title: 'Campus & Community',
-    org: 'AI Vanguard Club Â· Workshops & Mentoring',
+    org: 'AI Vanguard Club · Workshops & Mentoring',
     points: [
       'Campus ambassador roles and community involvement across Hosur and Bengaluru.',
       'Mentoring and workshops including APETRE 3.0, NCRPAIDST 2K26, and AI Vanguard Club activities.',
@@ -187,10 +460,10 @@ const EXPERIENCE = [
   {
     period: 'Education',
     title: 'B.Tech, AI & Data Science',
-    org: 'PMC Tech Â· 2023â€“2027',
+    org: 'PMC Tech · 2023–2027',
     points: [
-      'CGPA: 9.16 (2023â€“2027).',
-      'Coursework connected with hands-on systems work, AI evaluation/auditing rigor, and applied ML.',
+      'CGPA: 9.16 (2023–2027).',
+      'Coursework connected with hands-on digital imaging, vision model evaluation, and applied ML.',
     ],
   },
 ]
@@ -240,7 +513,7 @@ const CERTIFICATE_GROUPS = [
       {
         title: 'Master Statistics for Business & Data Science 2026',
         issuer: 'Woody Lewenstein, Starweaver Academy, Paul Siegel',
-        date: '2026 Â· 100% Complete',
+        date: '2026 · 100% Complete',
         skills: ['Statistics', 'Data Science', 'Business Analytics'],
       },
       {
@@ -358,7 +631,7 @@ const CERTIFICATE_GROUPS = [
       {
         title: 'ISC2 Candidate',
         issuer: 'ISC2',
-        date: 'Issued Feb 2026 Â· Expires Feb 2036',
+        date: 'Issued Feb 2026 · Expires Feb 2036',
         skills: ['Cybersecurity'],
       },
     ],
@@ -371,15 +644,15 @@ const AMBASSADOR_ROLES = [
 ]
 
 const CONTACT_ROUTES = [
-  { label: 'AI/ML & Systems Roles', note: 'Full-time or internship opportunities.' },
-  { label: 'Evaluation / QA Contracts', note: 'Agentic workflow testing and audit feedback.' },
+  { label: 'Digital Imaging & Vision Roles', note: 'Full-time or internship opportunities across image processing and CV.' },
+  { label: 'Edge / On-Device Vision', note: 'Quantized, offline-first inspection and detection pipelines.' },
+  { label: 'Evaluation / QA Contracts', note: 'Vision pipeline verification and audit feedback.' },
   { label: 'Research & Talks', note: 'Papers, workshops, and technical sessions.' },
   { label: 'Hardware / Freelance Builds', note: 'Embedded, IoT, and prototype builds.' },
 ]
 
-function useTypewriter(text: string, speed = 34, startDelay = 500) {
+function useTypewriter(text: string, speed = 28, startDelay = 350) {
   const [displayed, setDisplayed] = useState('')
-  const [done, setDone] = useState(false)
 
   useEffect(() => {
     let intervalId: number | undefined
@@ -388,10 +661,7 @@ function useTypewriter(text: string, speed = 34, startDelay = 500) {
       intervalId = window.setInterval(() => {
         index += 1
         setDisplayed(text.slice(0, index))
-        if (index >= text.length) {
-          window.clearInterval(intervalId)
-          setDone(true)
-        }
+        if (index >= text.length) window.clearInterval(intervalId)
       }, speed)
     }, startDelay)
 
@@ -401,7 +671,7 @@ function useTypewriter(text: string, speed = 34, startDelay = 500) {
     }
   }, [text, speed, startDelay])
 
-  return { displayed, done }
+  return displayed
 }
 
 function useCardSwapSize() {
@@ -441,73 +711,173 @@ function useReveal(deps: unknown[] = []) {
   }, deps)
 }
 
-export default function App() {
-  const videoRef = useRef<HTMLVideoElement | null>(null)
-  const prevXRef = useRef<number | null>(null)
-  const targetTimeRef = useRef(0)
-  const isSeekingRef = useRef(false)
+function useHashRoute() {
+  const [route, setRoute] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onChange = () => {
+      setRoute(window.location.hash)
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onChange)
+    return () => window.removeEventListener('hashchange', onChange)
+  }, [])
+  return route
+}
 
+function ArticlePage({ article, onBack }: { article: Article; onBack: () => void }) {
+  const [copiedLink, setCopiedLink] = useState(false)
+  const others = NOTES.filter((n) => n.slug !== article.slug)
+  useReveal([article.slug])
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopiedLink(true)
+      window.setTimeout(() => setCopiedLink(false), 1500)
+    } catch {
+      // fail silently
+    }
+  }
+
+  return (
+    <div className="article-page">
+      <header className="sticky top-0 z-20 w-full">
+        <div className="nav-surface flex items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
+          <a href="#home" className="flex items-center gap-3" aria-label="Go to top">
+            <span
+              className="text-[20px] font-bold tracking-tight text-black sm:text-[24px]"
+              style={{ fontFamily: 'var(--font-heading)' }}
+            >
+              {NAME}
+            </span>
+            <span className="hidden font-mono text-[13px] text-black/55 sm:inline-block">
+              / {HANDLE}
+            </span>
+          </a>
+
+          <nav className="hidden items-center gap-6 text-[15px] text-black/80 lg:flex" aria-label="Primary">
+            {NAV_LINKS.map((link) => (
+              <a key={link.href} href={link.href} className="font-medium transition-opacity hover:opacity-60">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3 lg:gap-5">
+            <button type="button" onClick={onBack} className="article-back">
+              <span aria-hidden="true">←</span>
+              <span className="hidden sm:inline">All notes</span>
+            </button>
+            <a
+              href="#contact"
+              className="hidden items-center rounded-full bg-black/5 px-4 py-[0.45rem] text-[14px] font-semibold text-black transition-colors duration-200 hover:bg-black hover:text-white sm:inline-flex"
+            >
+              Get in touch
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-[1280px] px-5 pb-16 pt-12 sm:px-8 md:px-10 md:pt-16">
+        <div className="mx-auto max-w-[840px]">
+          <div className="article-enter">
+            <p className="eyebrow">Notes</p>
+            <p className="article-tag">{article.tag}</p>
+            <h1 className="article-title">{article.title}</h1>
+            <p className="article-intro">{article.description}</p>
+            <div className="article-actions">
+              <p className="article-meta">{article.meta} · {NAME}</p>
+              <button type="button" onClick={copyLink} className="article-copy" aria-label="Copy article link">
+                {copiedLink ? 'Link copied!' : 'Copy link'}
+              </button>
+            </div>
+          </div>
+
+          <div className="article-body">
+            {article.sections.map((section, i) => (
+              <section key={section.heading} className="article-section" style={{ ['--delay' as string]: `${i * 0.06}s` }}>
+                <h2 className="article-heading">{section.heading}</h2>
+                <p className="article-text">{section.body}</p>
+              </section>
+            ))}
+          </div>
+
+          <div className="article-takeaway">
+            <p className="article-takeaway-label">Takeaway</p>
+            <p className="article-takeaway-text">{article.takeaway}</p>
+          </div>
+
+          <div className="article-footer">
+            <button type="button" onClick={onBack} className="btn-pill btn-pill-primary">
+              <span aria-hidden="true">←</span>
+              <span>Back to all notes</span>
+            </button>
+          </div>
+        </div>
+
+        <section className="section-block">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Notes</p>
+              <h2 className="section-title">Keep reading.</h2>
+              <p className="section-lead">More short notes on digital imaging, evaluation, and on-device vision.</p>
+            </div>
+          </div>
+          <div className="notes-grid">
+            {others.map((note, i) => (
+              <a
+                key={note.slug}
+                href={`#/notes/${note.slug}`}
+                className="note-card"
+                data-reveal
+                style={{ ['--delay' as string]: `${i * 0.05}s` }}
+              >
+                <div className="note-top">
+                  <span className="note-tag">{note.tag}</span>
+                  <span className="note-meta">{note.meta}</span>
+                </div>
+                <h3 className="note-title">{note.title}</h3>
+                <p className="note-desc">{note.description}</p>
+                <p className="note-cta">Read article <span aria-hidden="true">→</span></p>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer className="relative z-[1] px-5 py-6 sm:px-8 md:px-10">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[15px] font-bold text-black/85" style={{ fontFamily: 'var(--font-heading)' }}>
+              {NAME} <span className="text-black/35">/</span>{' '}
+              <span className="font-normal text-black/60" style={{ fontFamily: 'var(--font-body)' }}>{ROLE}</span>
+            </p>
+            <p className="mt-1 text-[13px] text-black/45">Built with care. Proof over hype.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-black/55">
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">GitHub</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">LinkedIn</a>
+            <a href={PYPI} target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">PyPI</a>
+            <span className="text-black/25">© {new Date().getFullYear()}</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [pillsVisible, setPillsVisible] = useState(false)
   const [copied, setCopied] = useState(false)
-  const [activeFilter, setActiveFilter] = useState<'All' | 'AI' | 'Edge' | 'Systems'>('All')
+  const [activeImagingFilter, setActiveImagingFilter] = useState<ImagingFilter>('All')
+  const [activeNoteFilter, setActiveNoteFilter] = useState<'All' | 'Evaluation' | 'Systems' | 'Research' | 'Imaging'>('All')
   const [activeCertGroup, setActiveCertGroup] = useState(0)
+  const route = useHashRoute()
 
-  const { displayed, done } = useTypewriter(TYPEWRITER_TEXT, 34, 500)
-  useReveal([activeFilter])
+  const displayed = useTypewriter(TYPEWRITER_TEXT, 28, 350)
+  useReveal([activeImagingFilter, activeNoteFilter, route])
   const cardSize = useCardSwapSize()
-
-  // Mouse-scrub video control (kept: 3D model/video theme)
-  useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      const video = videoRef.current
-      if (!video || !Number.isFinite(video.duration) || video.duration <= 0) return
-
-      if (prevXRef.current === null) {
-        prevXRef.current = e.clientX
-        targetTimeRef.current = video.currentTime
-        return
-      }
-
-      const delta = e.clientX - prevXRef.current
-      prevXRef.current = e.clientX
-
-      const timeOffset = (delta / window.innerWidth) * SENSITIVITY * video.duration
-      targetTimeRef.current = Math.min(
-        video.duration,
-        Math.max(0, targetTimeRef.current + timeOffset),
-      )
-
-      if (!isSeekingRef.current) {
-        isSeekingRef.current = true
-        video.currentTime = targetTimeRef.current
-      }
-    }
-
-    const handleLeave = () => {
-      prevXRef.current = null
-    }
-
-    window.addEventListener('mousemove', handleMove)
-    window.addEventListener('mouseleave', handleLeave)
-    return () => {
-      window.removeEventListener('mousemove', handleMove)
-      window.removeEventListener('mouseleave', handleLeave)
-    }
-  }, [])
-
-  const handleSeeked = () => {
-    const video = videoRef.current
-    if (!video) {
-      isSeekingRef.current = false
-      return
-    }
-    if (Math.abs(video.currentTime - targetTimeRef.current) > 0.01) {
-      video.currentTime = targetTimeRef.current
-    } else {
-      isSeekingRef.current = false
-    }
-  }
 
   useEffect(() => {
     const t = window.setTimeout(() => setPillsVisible(true), 400)
@@ -535,60 +905,51 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false)
 
   const activeGroup = CERTIFICATE_GROUPS[activeCertGroup]
+  const activeArticle = route.startsWith('#/notes/')
+    ? NOTES.find((n) => n.slug === route.slice('#/notes/'.length))
+    : undefined
+
+  const backToNotes = () => {
+    window.location.hash = ''
+    window.setTimeout(() => document.getElementById('notes')?.scrollIntoView(), 0)
+  }
 
   const selectCertGroup = (index: number) => {
     setActiveCertGroup(index)
   }
 
-  const filteredProjects = FEATURED_PROJECTS.filter((p) => {
-    if (activeFilter === 'All') return true
-    if (activeFilter === 'AI') return ['AI & Runtimes', 'Agents & Platform', 'Vision & Agents'].includes(p.category)
-    if (activeFilter === 'Edge') return p.category === 'Edge & Mobile'
-    if (activeFilter === 'Systems') return ['AI & Runtimes', 'Agents & Platform'].includes(p.category)
-    return true
+  const filteredStudies = IMAGING_CASE_STUDIES.filter((study) => {
+    if (activeImagingFilter === 'All') return true
+    return study.filter === activeImagingFilter
   })
 
+  const filteredNotes = NOTES.filter((note) => {
+    if (activeNoteFilter === 'All') return true
+    if (activeNoteFilter === 'Research') return note.tag === 'Research & Talks'
+    if (activeNoteFilter === 'Imaging') return ['Digital Imaging', 'Edge Vision', 'Interpretability'].includes(note.tag)
+    return note.tag === activeNoteFilter
+  })
+
+  if (activeArticle) return <ArticlePage article={activeArticle} onBack={backToNotes} />
+
   return (
-    <div className="relative min-h-screen bg-black text-white">
-      {/* Background video (3D model theme preserved) */}
-      <video
-        ref={videoRef}
-        className="fixed inset-0 z-0 h-full w-full object-cover"
-        style={{ objectPosition: '70% center' }}
-        src={VIDEO_URL}
-        muted
-        playsInline
-        preload="auto"
-        onSeeked={handleSeeked}
-        aria-hidden="true"
-      />
-
-      {/* Dark overlay for legibility */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.50) 30%, rgba(0,0,0,0.72) 100%), linear-gradient(90deg, rgba(0,0,0,0.70) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.20) 100%)',
-        }}
-        aria-hidden="true"
-      />
-
+    <div className="relative min-h-screen bg-white text-black">
       {/* Navbar */}
       <header className="fixed top-0 left-0 z-20 w-full">
         <div className="nav-surface flex items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
           <a href="#home" className="flex items-center gap-3" aria-label="Go to top">
             <span
-              className="text-[20px] tracking-tight text-white sm:text-[24px]"
+              className="text-[20px] tracking-tight text-black sm:text-[24px]"
               style={{ fontFamily: 'var(--font-heading)' }}
             >
               {NAME}
             </span>
-            <span className="hidden text-[13px] text-white/55 sm:inline-block" style={{ letterSpacing: '0.08em' }}>
+            <span className="hidden text-[13px] text-black/50 sm:inline-block" style={{ letterSpacing: '0.08em' }}>
               / {HANDLE}
             </span>
           </a>
 
-          <nav className="hidden items-center gap-6 text-[15px] text-white/85 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 text-[15px] text-black/80 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <a key={link.href} href={link.href} className="transition-opacity hover:opacity-60">
                 {link.label}
@@ -601,13 +962,13 @@ export default function App() {
               href={GITHUB}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[15px] text-white/75 transition-opacity hover:opacity-100"
+              className="text-[15px] text-black/70 transition-opacity hover:opacity-100"
             >
               GitHub
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center rounded-full px-4 py-[0.45rem] text-[14px] text-white transition-colors duration-200 hover:bg-white hover:text-black"
+              className="inline-flex items-center rounded-full bg-black/5 px-4 py-[0.45rem] text-[14px] font-semibold text-black transition-colors duration-200 hover:bg-black hover:text-white"
             >
               Get in touch
             </a>
@@ -622,12 +983,12 @@ export default function App() {
             onClick={() => setMenuOpen((v) => !v)}
           >
             <span
-              className="h-[2px] w-6 bg-white transition-transform duration-300"
+              className="h-[2px] w-6 bg-black transition-transform duration-300"
               style={{ transform: menuOpen ? 'translateY(7px) rotate(45deg)' : 'translateY(0) rotate(0)' }}
             />
-            <span className="h-[2px] w-6 bg-white transition-opacity duration-300" style={{ opacity: menuOpen ? 0 : 1 }} />
+            <span className="h-[2px] w-6 bg-black transition-opacity duration-300" style={{ opacity: menuOpen ? 0 : 1 }} />
             <span
-              className="h-[2px] w-6 bg-white transition-transform duration-300"
+              className="h-[2px] w-6 bg-black transition-transform duration-300"
               style={{ transform: menuOpen ? 'translateY(-7px) rotate(-45deg)' : 'translateY(0) rotate(0)' }}
             />
           </button>
@@ -637,7 +998,7 @@ export default function App() {
       {/* Mobile overlay */}
       <div
         id="mobile-menu"
-        className="fixed inset-0 z-[15] flex flex-col justify-center bg-black/92 px-8 backdrop-blur-md transition-opacity duration-300 lg:hidden"
+        className="fixed inset-0 z-[15] flex flex-col justify-center bg-white/95 px-8 backdrop-blur-md transition-opacity duration-300 lg:hidden"
         style={{ opacity: menuOpen ? 1 : 0, pointerEvents: menuOpen ? 'auto' : 'none' }}
         aria-hidden={!menuOpen}
       >
@@ -646,7 +1007,7 @@ export default function App() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[32px] font-medium text-white transition-opacity hover:opacity-60"
+              className="text-[32px] font-medium text-black transition-opacity hover:opacity-60"
               onClick={closeMenu}
               tabIndex={menuOpen ? 0 : -1}
             >
@@ -657,11 +1018,11 @@ export default function App() {
             href={GITHUB}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 text-[18px] text-white/70 underline underline-offset-4"
+            className="mt-2 text-[18px] font-semibold text-black/70 transition-opacity hover:opacity-60"
             onClick={closeMenu}
             tabIndex={menuOpen ? 0 : -1}
           >
-            GitHub â†—
+            GitHub ↗
           </a>
         </nav>
       </div>
@@ -670,44 +1031,35 @@ export default function App() {
         <section className="flex min-h-screen flex-col justify-end overflow-hidden px-5 pb-16 pt-28 sm:px-8 md:justify-center md:px-10 md:pb-10 md:pt-24">
           <div className="mx-auto grid w-full max-w-[1280px] gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end">
             <div className="max-w-2xl">
-              <p className="mb-5 inline-flex items-center gap-3 text-[13px] tracking-[0.16em] text-white/72 uppercase">
-                <span className="inline-block h-[6px] w-[6px] rounded-full bg-[#e86b6b]" aria-hidden="true" />
-                {LOCATION} Â· {ROLE}
+              <p className="mb-5 inline-flex items-center gap-3 text-[13px] font-semibold tracking-[0.02em] text-black/65">
+                {LOCATION} · {ROLE}
               </p>
 
               <h1 className="mb-5">
                 <span
-                  className="block text-[clamp(40px,7vw,82px)] leading-[0.95] tracking-[-0.03em] text-white"
+                  className="hero-enter block text-[clamp(40px,7vw,82px)] font-bold leading-[0.95] tracking-[-0.045em] text-black"
                   style={{ fontFamily: 'var(--font-heading)' }}
                 >
                   {NAME}
                 </span>
-                <span className="mt-3 block text-[clamp(16px,2.2vw,22px)] tracking-[0.01em] text-white/68">
-                  also known as <span className="text-white/90">{HANDLE}</span>
+                <span className="mt-3 block text-[clamp(16px,2.2vw,22px)] font-light tracking-[0.01em] text-black/58">
+                  also known as <span className="font-bold text-black">{HANDLE}</span>
                 </span>
               </h1>
 
               <p
-                className="mb-6 max-w-[680px] text-white/90"
-                style={{ fontSize: 'clamp(20px, 3.2vw,30px)', lineHeight: 1.3, fontWeight: 400 }}
+                className="mb-6 max-w-[680px] font-medium text-black"
+                style={{ fontSize: 'clamp(20px, 3.2vw,30px)', lineHeight: 1.3 }}
               >
                 {TAGLINE}
               </p>
 
-              {/* Typewriter line */}
               <p
-                className="mb-7 min-h-[54px] max-w-[640px] text-white/78"
-                style={{ fontSize: 'clamp(16px, 2.2vw, 22px)', lineHeight: 1.45, fontWeight: 400 }}
+                className="mb-7 min-h-[54px] max-w-[640px] font-normal text-black/72"
+                style={{ fontSize: 'clamp(16px, 2.2vw, 22px)', lineHeight: 1.45 }}
                 aria-live="polite"
               >
                 {displayed}
-                {!done && (
-                  <span
-                    className="ml-[2px] inline-block h-[1.1em] w-[2px] align-middle bg-white/80"
-                    style={{ animation: 'blink 1s step-end infinite' }}
-                    aria-hidden="true"
-                  />
-                )}
               </p>
 
               {/* CTAs */}
@@ -719,8 +1071,8 @@ export default function App() {
                   transition: 'opacity 0.4s ease, transform 0.4s ease',
                 }}
               >
-                <a href="#projects" className="btn-pill btn-pill-primary">
-                  <span>View Case Studies</span>
+                <a href="#imaging" className="btn-pill btn-pill-primary">
+                  <span>View Imaging Work</span>
                   <svg className="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -753,55 +1105,57 @@ export default function App() {
             {/* Proof strip / quick stats */}
             <div className="lg:pb-2" data-reveal>
               <div className="glass-panel p-5 sm:p-6">
-                <p className="mb-4 text-[12px] tracking-[0.16em] text-white/55 uppercase">Proof at a glance</p>
+                <p className="mb-4 text-[12px] font-bold tracking-[0.02em] text-black/50">Proof at a glance</p>
                 <div className="grid grid-cols-2 gap-4 sm:gap-5">
                   {PROOF.map((item) => (
                     <div key={item.label} className="pt-4">
-                      <p className="text-[24px] sm:text-[28px] text-white" style={{ fontFamily: 'var(--font-heading)' }}>
+                      <p className="text-[24px] font-bold sm:text-[28px] text-black" style={{ fontFamily: 'var(--font-heading)' }}>
                         {item.value}
                       </p>
-                      <p className="mt-1 text-[13px] leading-[1.55] text-white/62">{item.label}</p>
+                      <p className="mt-1 text-[13px] font-normal leading-[1.55] text-black/58">{item.label}</p>
                     </div>
                   ))}
                 </div>
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 pt-4 text-[13px] text-white/65">
-                  <a href={PYPI} target="_blank" rel="noopener noreferrer" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
-                    PyPI: lunofetch â†—
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 pt-4 text-[13px] text-black/60">
+                  <a href={PYPI} target="_blank" rel="noopener noreferrer" className="font-semibold transition-opacity hover:opacity-60">
+                    PyPI: lunofetch ↗
                   </a>
-                  <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
-                    GitHub: {HANDLE} â†—
+                  <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="font-semibold transition-opacity hover:opacity-60">
+                    GitHub: {HANDLE} ↗
                   </a>
-                  <span className="text-white/45">B.Tech AI &amp; DS Â· PMC Tech</span>
+                  <span className="text-black/45">B.Tech AI &amp; DS · PMC Tech</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="mx-auto mt-10 flex w-full max-w-[1280px] items-center justify-between gap-4 pt-5 text-[12px] tracking-[0.08em] text-white/45 uppercase">
+          <div className="mx-auto mt-10 flex w-full max-w-[1280px] items-center justify-between gap-4 pt-5 text-[12px] font-medium text-black/45">
             <span>Scroll to explore</span>
-            <span className="hidden sm:inline">AI / ML Â· Systems Â· Edge Â· Hardware</span>
+            <span className="hidden sm:inline">Digital Imaging · OpenCV · Edge Vision · ONNX</span>
           </div>
         </section>
-        {/* Featured Projects */}
-        <section id="projects" className="section-block px-5 sm:px-8 md:px-10">
+
+        {/* Digital Imaging Case Studies */}
+        <section id="imaging" className="section-block px-5 sm:px-8 md:px-10">
           <div className="mx-auto w-full max-w-[1280px]">
             <div className="section-head" data-reveal>
               <div>
-                <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Featured projects</p>
-                <h2 className="section-title">Proof-first case studies.</h2>
+                <p className="eyebrow">Digital imaging portfolio</p>
+                <h2 className="section-title">Detailed work, from capture to decision.</h2>
                 <p className="section-lead">
-                  A selection of systems work across local-first agents, edge vision, and runtime engineering.
-                  Each project is built around real constraintsâ€”latency, privacy, offline use, or reliability.
+                  My primary focus is digital imaging and computer vision: image pipelines that hold up under real
+                  sensor, lighting, latency, and deployment constraints. Each case study breaks down the problem,
+                  the imaging stages, the constraints, and the verifiable outcome.
                 </p>
               </div>
-              <div className="filter-row" aria-label="Project filter">
-                {(['All', 'AI', 'Edge', 'Systems'] as const).map((f) => (
+              <div className="filter-row" aria-label="Imaging case study filter">
+                {IMAGING_FILTERS.map((f) => (
                   <button
                     key={f}
                     type="button"
-                    className={`filter-pill ${activeFilter === f ? 'is-active' : ''}`}
-                    onClick={() => setActiveFilter(f)}
-                    aria-pressed={activeFilter === f}
+                    className={`filter-pill ${activeImagingFilter === f ? 'is-active' : ''}`}
+                    onClick={() => setActiveImagingFilter(f)}
+                    aria-pressed={activeImagingFilter === f}
                   >
                     {f}
                   </button>
@@ -809,33 +1163,106 @@ export default function App() {
               </div>
             </div>
 
-            <div className="projects-grid">
-              {filteredProjects.map((project, i) => (
-                <article key={project.slug} className="project-card" data-reveal style={{ ['--delay' as string]: `${i * 0.05}s` }}>
-                  <div className="project-card-top">
-                    <p className="project-category">{project.category}</p>
-                    <span className="project-index" aria-hidden="true">0{i + 1}</span>
+            <div className="case-grid">
+              {filteredStudies.map((study, i) => (
+                <article key={study.slug} className="case-card" data-reveal style={{ ['--delay' as string]: `${i * 0.05}s` }}>
+                  <p className="case-category">{study.category}</p>
+                  <h3 className="case-name">{study.name}</h3>
+                  <p className="case-context">{study.context}</p>
+                  <div className="case-block">
+                    <p className="case-label">Problem</p>
+                    <p className="case-text">{study.problem}</p>
                   </div>
-                  <h3 className="project-name">{project.name}</h3>
-                  <p className="project-summary">{project.summary}</p>
-                  <ul className="project-points">
-                    {project.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
-                  </ul>
+                  <div className="case-block">
+                    <p className="case-label">Approach</p>
+                    <p className="case-text">{study.approach}</p>
+                  </div>
+                  <div className="case-block">
+                    <p className="case-label">Imaging pipeline</p>
+                    <ol className="case-stages">
+                      {study.stages.map((stage) => (
+                        <li key={stage.label} className="case-stage">
+                          <span className="case-stage-label">{stage.label}</span>
+                          <span className="case-stage-text">{stage.text}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div className="case-block">
+                    <p className="case-label">Constraints</p>
+                    <ul className="case-constraints">
+                      {study.constraints.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="case-block case-outcome">
+                    <p className="case-label">Outcome</p>
+                    <p className="case-text">{study.outcome}</p>
+                  </div>
                   <div className="tag-row">
-                    {project.stack.map((t) => (
+                    {study.stack.map((t) => (
                       <span key={t} className="tag">{t}</span>
                     ))}
                   </div>
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Imaging Pipeline */}
+        <section id="pipeline" className="section-block px-5 sm:px-8 md:px-10">
+          <div className="mx-auto w-full max-w-[1280px]">
+            <div className="section-head" data-reveal>
+              <div>
+                <p className="eyebrow">Working method</p>
+                <h2 className="section-title">How I build an imaging system.</h2>
+                <p className="section-lead">
+                  A five-stage workflow that treats image quality, compute budget, and verification as first-class
+                  design inputs rather than afterthoughts.
+                </p>
+              </div>
+            </div>
+            <div className="pipeline-flow">
+              {IMAGING_PIPELINE.map((stage, i) => (
+                <article key={stage.step} className="pipeline-step" data-reveal style={{ ['--delay' as string]: `${i * 0.05}s` }}>
+                  <p className="pipeline-num">{stage.step}</p>
+                  <h3 className="pipeline-title">{stage.title}</h3>
+                  <p className="pipeline-desc">{stage.desc}</p>
+                  <div className="pipeline-tags">
+                    {stage.tags.map((t) => (
+                      <span key={t} className="pipeline-tag">{t}</span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Supporting Builds */}
+        <section id="projects" className="section-block px-5 sm:px-8 md:px-10">
+          <div className="mx-auto w-full max-w-[1280px]">
+            <div className="section-head" data-reveal>
+              <div>
+                <p className="eyebrow">Beyond imaging</p>
+                <h2 className="section-title">Supporting systems &amp; tooling.</h2>
+                <p className="section-lead">
+                  Adjacent work in local runtimes, automation, hardware, and developer utilities that supports the
+                  same bias toward private, inspectable, reliable software.
+                </p>
+              </div>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn-pill btn-pill-outline">
+                <span>All repositories</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
 
             <div className="secondary-shelf" data-reveal>
               <div className="secondary-shelf-head">
                 <p className="secondary-label">More builds &amp; tooling</p>
-                <p className="secondary-sub">Hardware, utilities, and experiments</p>
+                <p className="secondary-sub">Runtimes, hardware, utilities, and experiments</p>
               </div>
               <div className="secondary-grid">
                 {SECONDARY_PROJECTS.map((p) => (
@@ -844,7 +1271,7 @@ export default function App() {
                       <p className="secondary-name">{p.name}</p>
                       {p.link && (
                         <a href={p.link} target="_blank" rel="noopener noreferrer" className="secondary-link" aria-label={`Open ${p.name}`}>
-                          â†—
+                          ↗
                         </a>
                       )}
                     </div>
@@ -860,36 +1287,38 @@ export default function App() {
         <section id="about" className="section-block px-5 sm:px-8 md:px-10">
           <div className="mx-auto grid w-full max-w-[1280px] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
             <div data-reveal>
-              <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />About</p>
-              <h2 className="section-title">Engineering with rigor, curiosity, and receipts.</h2>
+              <p className="eyebrow">About</p>
+              <h2 className="section-title">Digital imaging with rigor, curiosity, and receipts.</h2>
               <p className="section-lead">
-                I&apos;m {NAME}, an AI &amp; Data Science engineer based in {LOCATION}. My coursework at PMC Tech
-                connects with hands-on systems work, AI evaluation/auditing rigor, and community building across
-                Hosur and Bengaluru.
+                I&apos;m {NAME}, a B.Tech AI &amp; Data Science engineer based in {LOCATION}, focused on digital
+                imaging and computer vision. My work spans industrial defect inspection, visual detection and
+                reporting, number plate recognition, satellite imagery analysis, and CNN interpretability.
               </p>
               <p className="section-lead mt-4">
-                I like building things that are practical under real constraints: local-first when privacy matters,
-                edge-ready when latency matters, and well-documented when teams need to trust the result.
+                I care about the whole image chain—how a frame is captured and conditioned, which representation
+                fits the compute budget, and how the output is verified before someone acts on it. Local-first
+                when privacy matters, edge-ready when latency matters, and explicit about limits when a system
+                is still a research prototype.
               </p>
 
               <div className="about-points">
                 <div className="about-point">
-                  <p className="about-point-title">How I work</p>
-                  <p className="about-point-text">Reproducible notes, rubric-driven checks, and documenting failure modesâ€”not just happy paths.</p>
+                  <p className="about-point-title">Imaging focus</p>
+                  <p className="about-point-text">Preprocessing, classical CV and compact detectors, quantization, and on-device inference with OpenCV, ONNX Runtime, and LiteRT.</p>
                 </div>
                 <div className="about-point">
-                  <p className="about-point-title">Current focus</p>
-                  <p className="about-point-text">DynamicLLM runtime exploration, PatchProof (IGNITE Oct 2026), and building reliable local/edge AI workflows.</p>
+                  <p className="about-point-title">How I verify</p>
+                  <p className="about-point-text">Rubric-driven test cases, feature-map inspection, and documenting failure modes—not just happy paths.</p>
                 </div>
                 <div className="about-point">
                   <p className="about-point-title">Under the hood</p>
-                  <p className="about-point-text">Linux-first workflow, terminal-heavy tooling, and a bias for systems you can understand and debug.</p>
+                  <p className="about-point-text">Linux-first workflow, terminal-heavy tooling, and a bias for pipelines you can understand and debug.</p>
                 </div>
               </div>
             </div>
 
             <div data-reveal style={{ ['--delay' as string]: '0.08s' }}>
-              <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Capabilities</p>
+              <p className="eyebrow">Capabilities</p>
               <div className="cap-grid">
                 {CAPABILITIES.map((group) => (
                   <div key={group.title} className="cap-card">
@@ -897,7 +1326,6 @@ export default function App() {
                     <ul className="cap-list">
                       {group.items.map((item) => (
                         <li key={item} className="cap-item">
-                          <span className="cap-dot" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -914,25 +1342,44 @@ export default function App() {
           <div className="mx-auto w-full max-w-[1280px]">
             <div className="section-head" data-reveal>
               <div>
-                <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Notes</p>
+                <p className="eyebrow">Notes</p>
                 <h2 className="section-title">Short notes, high signal.</h2>
                 <p className="section-lead">
-                  Debugging logs, evaluation rubrics, and research takeawaysâ€”written to be useful, not performative.
+                  Imaging debugging logs, evaluation rubrics, and research takeaways—written to be useful, not performative.
                 </p>
+              </div>
+              <div className="filter-row" aria-label="Notes filter">
+                {(['All', 'Evaluation', 'Systems', 'Research', 'Imaging'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    className={`filter-pill ${activeNoteFilter === f ? 'is-active' : ''}`}
+                    onClick={() => setActiveNoteFilter(f)}
+                    aria-pressed={activeNoteFilter === f}
+                  >
+                    {f}
+                  </button>
+                ))}
               </div>
             </div>
 
             <div className="notes-grid">
-              {NOTES.map((note, i) => (
-                <article key={note.title} className="note-card" data-reveal style={{ ['--delay' as string]: `${i * 0.05}s` }}>
+              {filteredNotes.map((note, i) => (
+                <a
+                  key={note.slug}
+                  href={`#/notes/${note.slug}`}
+                  className="note-card"
+                  data-reveal
+                  style={{ ['--delay' as string]: `${i * 0.05}s` }}
+                >
                   <div className="note-top">
                     <span className="note-tag">{note.tag}</span>
                     <span className="note-meta">{note.meta}</span>
                   </div>
                   <h3 className="note-title">{note.title}</h3>
                   <p className="note-desc">{note.description}</p>
-                  <p className="note-cta">Coming soon <span aria-hidden="true">â†’</span></p>
-                </article>
+                  <p className="note-cta">Read article <span aria-hidden="true">→</span></p>
+                </a>
               ))}
             </div>
           </div>
@@ -943,10 +1390,10 @@ export default function App() {
           <div className="mx-auto w-full max-w-[1280px]">
             <div className="section-head" data-reveal>
               <div>
-                <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Experience</p>
+                <p className="eyebrow">Experience</p>
                 <h2 className="section-title">Experience &amp; credentials.</h2>
                 <p className="section-lead">
-                  Internships, competitions, leadership, and educationâ€”focused on verifiable work and real outcomes.
+                  Imaging research, competitions, internships, leadership, and education—focused on verifiable work and real outcomes.
                 </p>
               </div>
             </div>
@@ -969,7 +1416,7 @@ export default function App() {
             <div className="credentials-block" data-reveal>
               <div className="credentials-head cert-folder-head">
                 <div>
-                  <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Certificates</p>
+                  <p className="eyebrow">Certificates</p>
                   <h3 className="credentials-title">Certifications &amp; learning.</h3>
                   <p className="section-lead cert-lead">Pick a folder, then browse certificates like a carousel.</p>
                 </div>
@@ -987,9 +1434,6 @@ export default function App() {
                         onClick={() => selectCertGroup(index)}
                         aria-pressed={isActive}
                       >
-                        <div className="cert-folder-tab" aria-hidden="true">
-                          <span className="cert-folder-tab-notch"></span>
-                        </div>
                         <div className="cert-folder-body">
                           <div className="cert-folder-top">
                             <span className="cert-folder-icon" aria-hidden="true">
@@ -1011,7 +1455,7 @@ export default function App() {
                   <div className="cert-viewer-top">
                     <div>
                       <p className="cert-viewer-label">{activeGroup.category}</p>
-                      <p className="cert-viewer-sub">{activeGroup.items.length} certificate{activeGroup.items.length > 1 ? 's' : ''} Â· auto-cycling</p>
+                      <p className="cert-viewer-sub">{activeGroup.items.length} certificate{activeGroup.items.length > 1 ? 's' : ''} · auto-cycling</p>
                     </div>
                     <p className="cert-viewer-hint">Hover to pause</p>
                   </div>
@@ -1033,7 +1477,6 @@ export default function App() {
                           <div className="cert-swap-card-inner">
                             <div className="cert-swap-card-top">
                               <div className="cert-swap-badge">
-                                <span className="cert-swap-badge-dot" aria-hidden="true"></span>
                                 <span>{activeGroup.category}</span>
                               </div>
                               <span className="cert-swap-index">0{i + 1}</span>
@@ -1070,14 +1513,13 @@ export default function App() {
             <div className="credentials-block ambassadors-block" data-reveal>
               <div className="credentials-head">
                 <div>
-                  <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Ambassadors</p>
+                  <p className="eyebrow">Ambassadors</p>
                   <h3 className="credentials-title">Community roles.</h3>
                 </div>
               </div>
               <div className="ambassador-grid">
                 {AMBASSADOR_ROLES.map((role) => (
                   <div key={role} className="ambassador-card">
-                    <span className="ambassador-dot" aria-hidden="true"></span>
                     <p className="ambassador-name">{role}</p>
                   </div>
                 ))}
@@ -1090,11 +1532,12 @@ export default function App() {
         <section id="contact" className="section-block section-contact px-5 pb-28 sm:px-8 md:px-10 lg:pb-16">
           <div className="mx-auto grid w-full max-w-[1280px] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
             <div data-reveal>
-              <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" />Contact</p>
+              <p className="eyebrow">Contact</p>
               <h2 className="section-title">Let&apos;s build something reliable.</h2>
               <p className="section-lead">
-                Open to AI/ML &amp; systems engineering roles, evaluation/QA contracts, research talks, and
-                hands-on hardware or freelance builds. If the problem is interesting and real, I&apos;m in.
+                Open to digital imaging, computer vision, and edge vision engineering roles, evaluation/QA
+                contracts, research talks, and hands-on hardware builds. If the image problem is interesting
+                and real, I&apos;m in.
               </p>
 
               <div className="contact-direct">
@@ -1104,27 +1547,26 @@ export default function App() {
                 </a>
                 <a className="contact-direct-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
                   <span className="contact-direct-label">GitHub</span>
-                  <span className="contact-direct-value">github.com/Hackb07 â†—</span>
+                  <span className="contact-direct-value">github.com/Hackb07 ↗</span>
                 </a>
                 <a className="contact-direct-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                   <span className="contact-direct-label">LinkedIn</span>
-                  <span className="contact-direct-value">linkedin.com/in/tharunbala-b â†—</span>
+                  <span className="contact-direct-value">linkedin.com/in/tharunbala-b ↗</span>
                 </a>
                 <a className="contact-direct-link" href={PYPI} target="_blank" rel="noopener noreferrer">
                   <span className="contact-direct-label">PyPI</span>
-                  <span className="contact-direct-value">pypi.org/project/lunofetch â†—</span>
+                  <span className="contact-direct-value">pypi.org/project/lunofetch ↗</span>
                 </a>
               </div>
 
               <p className="contact-note">
-                <span className="inline-block h-[6px] w-[6px] rounded-full bg-[#e86b6b] mr-2 align-middle" aria-hidden="true"></span>
-                Based in {LOCATION} (IST) Â· Usually responds within a couple of days.
+                Based in {LOCATION} (IST) · Usually responds within a couple of days.
               </p>
             </div>
 
             <div data-reveal style={{ ['--delay' as string]: '0.08s' }}>
               <div className="glass-panel p-6 sm:p-7">
-                <p className="mb-5 text-[12px] tracking-[0.16em] text-white/55 uppercase">What I can help with</p>
+                <p className="mb-5 text-[12px] font-bold tracking-[0.02em] text-black/50">What I can help with</p>
                 <div className="route-list">
                   {CONTACT_ROUTES.map((r) => (
                     <div key={r.label} className="route-item">
@@ -1154,16 +1596,16 @@ export default function App() {
       <footer className="relative z-[1] px-5 py-6 sm:px-8 md:px-10">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[15px] text-white/88" style={{ fontFamily: 'var(--font-heading)' }}>
-              {NAME} <span className="text-white/40">/</span> <span className="text-white/65" style={{ fontFamily: 'var(--font-body)' }}>{ROLE}</span>
+            <p className="text-[15px] text-black/85" style={{ fontFamily: 'var(--font-heading)' }}>
+              {NAME} <span className="text-black/35">/</span> <span className="text-black/60" style={{ fontFamily: 'var(--font-body)' }}>{ROLE}</span>
             </p>
-            <p className="mt-1 text-[13px] text-white/45">Built with care. Proof over hype.</p>
+            <p className="mt-1 text-[13px] text-black/45">Built with care. Proof over hype.</p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/55">
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">GitHub</a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
-            <a href={PYPI} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">PyPI</a>
-            <span className="text-white/30">Â© {new Date().getFullYear()}</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-black/50">
+            <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">GitHub</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">LinkedIn</a>
+            <a href={PYPI} target="_blank" rel="noopener noreferrer" className="hover:text-black transition-colors">PyPI</a>
+            <span className="text-black/25">© {new Date().getFullYear()}</span>
           </div>
         </div>
       </footer>
@@ -1174,9 +1616,9 @@ export default function App() {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-4.5h-5V21H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
           <span>Home</span>
         </a>
-        <a href="#projects" className="mobile-nav-item">
+        <a href="#imaging" className="mobile-nav-item">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h4A1.5 1.5 0 0 1 11 6.5v4A1.5 1.5 0 0 1 9.5 12h-4A1.5 1.5 0 0 1 4 10.5v-4Zm9 0A1.5 1.5 0 0 1 14.5 5h4A1.5 1.5 0 0 1 20 6.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4Zm-9 9A1.5 1.5 0 0 1 5.5 14h4a1.5 1.5 0 0 1 1.5 1.5v4A1.5 1.5 0 0 1 9.5 21h-4A1.5 1.5 0 0 1 4 19.5v-4Zm9 0a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4Z" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>Projects</span>
+          <span>Imaging</span>
         </a>
         <a href="#notes" className="mobile-nav-item">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h7l4 4v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 4v4h4M8.5 13h7M8.5 16.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
